@@ -1,0 +1,20 @@
+{
+  "ChatWidget": {
+    "description": "Auto imported from components/ChatWidget.vue"
+  },
+  "Footer": {
+    "description": "Auto imported from components/Footer.vue"
+  },
+  "Navbar": {
+    "description": "Auto imported from components/Navbar.vue"
+  },
+  "PaymentModal": {
+    "description": "Auto imported from components/PaymentModal.vue"
+  },
+  "ReportForm": {
+    "description": "Auto imported from components/ReportForm.vue"
+  },
+  "ReportPDF": {
+    "description": "Auto imported from components/ReportPDF.vue"
+  }
+}

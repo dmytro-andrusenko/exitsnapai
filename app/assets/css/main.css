@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--color-primary: #ffc900;
+	--color-secondary: #ff26ee;
+}
+
+@layer utilities {
+	.py-\[20px\] {
+		padding-top: 20px;
+		padding-bottom: 20px;
+	}
+}
+
+.ease-in-out {
+	transition-timing-function: cubic-bezier(.4, 0, .2, 1)
+}
+
+body {
+	font-family: 'Inter', sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+button {
+	box-shadow: 4px 4px 0 black;
+}
+
+button:hover {
+	box-shadow: 2px 2px 0 black;
+}
+
+.font-inter {
+	font-family: 'Inter', sans-serif;
+}
+
+.font-mulish {
+	font-family: 'Mulish', sans-serif;
+}
+
+.font-special-gothic {
+	font-family: 'Special Gothic Expanded One', sans-serif;
+}
+
+li::marker {
+	color: var(--color-secondary);
+}
+
+.text-primary {
+	color: var(--color-primary);
+}
+
+.bg-primary {
+	background-color: var(--color-primary);
+}
+
+.border-primary {
+	border-color: var(--color-primary);
+}
+
+.text-secondary {
+	color: var(--color-secondary);
+}
+
+.bg-secondary {
+	background-color: var(--color-secondary);
+}
+
+.border-secondary {
+	border-color: var(--color-secondary);
+}
+
+.bg-tertiary {
+	background-color: #fff2b2;
+}
+
+.border-shadow-primary {
+	box-shadow: 4px 4px 0 black;
+}
+
+.border-shadow-secondary {
+	box-shadow: 2px 2px 0 black;
+}
+
+.border-shadow-primary-red {
+	box-shadow: 4px 4px 0 red;
+}
+
+.container {
+	@apply mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.btn {
+	@apply inline-flex justify-center items-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn-primary {
+	@apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500;
+}
+
+.btn-secondary {
+	@apply bg-white text-gray-700 border-gray-300 hover:bg-gray-50 focus:ring-blue-500;
+}
+
+.card {
+	@apply bg-white overflow-hidden shadow rounded-lg;
+}
+
+.card-header {
+	@apply px-4 py-5 sm:px-6 bg-white border-b border-gray-200;
+}
+
+.card-body {
+	@apply px-4 py-5 sm:p-6;
+}
+
+.card-footer {
+	@apply px-4 py-4 sm:px-6 bg-gray-50 border-t border-gray-200;
+}
+
+.form-label {
+	@apply block text-sm font-medium text-gray-700 mb-1;
+}
+
+.form-input {
+	@apply mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm;
+}
+
+.form-select {
+	@apply mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md;
+}
+
+.form-error {
+	@apply mt-2 text-sm text-red-600;
+}
+
+.report-section {
+	@apply mb-8;
+}
+
+.report-section-header {
+	@apply text-xl font-semibold mb-4;
+}
+
+.report-box {
+	@apply p-4 bg-white border border-gray-200 rounded-lg shadow-sm mb-4;
+}
+
+.report-header {
+	@apply p-6 bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-t-lg;
+}
+
+.report-content {
+	@apply p-6;
+}
+
+.report-footer {
+	@apply p-4 bg-gray-50 border-t border-gray-200 rounded-b-lg;
+}
+
+.report-stat {
+	@apply flex flex-col items-center p-4 bg-white border border-gray-200 rounded-lg shadow-sm;
+}
+
+.report-stat-value {
+	@apply text-3xl font-bold text-blue-600;
+}
+
+.report-stat-label {
+	@apply text-sm text-gray-500 mt-1;
+}
+
+.section-divider {
+	@apply my-8 border-t border-gray-200;
+}
+
+.icon-transition {
+	transition: all .1s ease-in-out;
+}
+
+.report-content-full h1,
+.report-content-full h2,
+.report-content-full h3,
+.report-content-full h4,
+.report-content-full h5,
+.report-content-full h6 {
+	font-family: 'Special Gothic Expanded One', sans-serif;
+}
+
+.report-content-full h1 {
+	@apply text-3xl md:text-4xl font-bold mb-6;
+}
+
+.report-content-full h2 {
+	@apply text-xl md:text-2xl font-bold mb-4;
+}
+
+.report-content-full h3 {
+	@apply text-xl md:text-2xl font-bold mb-2;
+}
+
+.report-content-full p {
+	@apply text-xl text-black mb-2 md:mb-4;
+}
+
+.report-content-full ul {
+	@apply list-disc pl-5 space-y-2 mb-4 md:mb-8;
+}
+
+.report-content-full ol {
+	@apply list-decimal pl-5 space-y-2 mb-4 md:mb-8;
+}
+
+.report-content-full blockquote {
+	@apply border-l-2 border-gray-300 pl-4 py-2 italic;
+}

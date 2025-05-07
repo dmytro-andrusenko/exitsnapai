@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /report/
+Disallow: /api/
+Disallow: /_nuxt/
+Disallow: /_ipx/
+Disallow: /success/
+
+# Allow indexing of main pages
+Allow: /
