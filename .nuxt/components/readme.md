@@ -7,6 +7,7 @@ You can directly use them in pages and other components without the need to impo
 **Tip:** If a component is conditionally rendered with `v-if` and is big, it is better to use `Lazy` or `lazy-` prefix to lazy load.
 
 - `<ChatWidget>` | `<chat-widget>` (components/ChatWidget.vue)
+- `<CookieBanner>` | `<cookie-banner>` (components/CookieBanner.vue)
 - `<Footer>` | `<footer>` (components/Footer.vue)
 - `<Navbar>` | `<navbar>` (components/Navbar.vue)
 - `<PaymentModal>` | `<payment-modal>` (components/PaymentModal.vue)

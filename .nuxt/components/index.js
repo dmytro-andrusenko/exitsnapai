@@ -1,4 +1,5 @@
 export { default as ChatWidget } from '../../app/components/ChatWidget.vue'
+export { default as CookieBanner } from '../../app/components/CookieBanner.vue'
 export { default as Footer } from '../../app/components/Footer.vue'
 export { default as Navbar } from '../../app/components/Navbar.vue'
 export { default as PaymentModal } from '../../app/components/PaymentModal.vue'

@@ -2,6 +2,9 @@
   "ChatWidget": {
     "description": "Auto imported from components/ChatWidget.vue"
   },
+  "CookieBanner": {
+    "description": "Auto imported from components/CookieBanner.vue"
+  },
   "Footer": {
     "description": "Auto imported from components/Footer.vue"
   },

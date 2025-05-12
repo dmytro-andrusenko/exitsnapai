@@ -23,8 +23,8 @@ A Nuxt.js application that generates AI-powered exit acquisition reports for sta
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/exit-report-generator.git
-cd exit-report-generator
+git clone https://github.com/yourusername/exitsnapai.com.git
+cd exitsnapai.com
 ```
 
 2. Install dependencies:
@@ -186,7 +186,7 @@ Stripe provides test card numbers that you can use in your development environme
 ## Project Structure
 
 ```
-exit-report-generator/
+exitsnapai.com/
 ├── app/
 │   ├── api/             # Backend API routes
 │   │   ├── index.js
@@ -344,7 +344,7 @@ cd ~/projects
 
 # Clone repository
 git clone your-repository-url.git
-cd exit-report-generator
+cd exitsnapai.com
 ```
 
 ## 4. Application Setup
@@ -369,14 +369,16 @@ nano .env
 npm run build
 
 # Start application with PM2
-pm2 start npm --name "exit-report-generator" -- start
+sudo npm install -g pm2
+
+pm2 start npm --name "exitsnapai" -- start
 ```
 
 ### 4.3 Configure Nginx
 
 ```bash
 # Create Nginx configuration
-sudo nano /etc/nginx/sites-available/exit-report-generator
+sudo nano /etc/nginx/sites-available/exitsnapai.com
 ```
 
 Add the following configuration:
@@ -384,7 +386,8 @@ Add the following configuration:
 ```nginx
 server {
     listen 80;
-    server_name your-domain.com;
+    server_name exitsnapai.com www.exitsnapai.com;
+		root /srv/http/exitsnapai.com;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -400,7 +403,7 @@ server {
 Enable the site:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/exit-report-generator /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/exitsnapai.com /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl restart nginx
 ```
@@ -434,14 +437,14 @@ npm install
 npm run build
 
 # Restart application
-pm2 restart exit-report-generator
+pm2 restart exitsnapai.com
 ```
 
 ### 6.2 Monitoring
 
 ```bash
 # View application logs
-pm2 logs exit-report-generator
+pm2 logs exitsnapai.com
 
 # Monitor application status
 pm2 status
@@ -500,7 +503,7 @@ pm2 status
    mkdir -p $BACKUP_DIR
 
    # Backup application data
-   tar -czf $BACKUP_DIR/app_$TIMESTAMP.tar.gz /var/www/exit-report-generator
+   tar -czf $BACKUP_DIR/app_$TIMESTAMP.tar.gz /var/www/exitsnapai.com
 
    # Upload to S3
    aws s3 cp $BACKUP_DIR/app_$TIMESTAMP.tar.gz s3://your-backup-bucket/
@@ -523,7 +526,7 @@ pm2 status
 1. Check application logs:
 
    ```bash
-   pm2 logs exit-report-generator
+   pm2 logs exitsnapai.com
    ```
 
 2. Check Nginx logs:
