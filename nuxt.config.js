@@ -93,22 +93,11 @@ export default {
     proxy: true
   },
 
-  // Server configuration
-  server: {
-    host: '0.0.0.0',
-    port: 3000
-  },
-
   // Proxy configuration
   proxy: {
     '/api': {
       target: process.env.API_URL || 'http://localhost:3000',
-      changeOrigin: true,
-      secure: false,
-      headers: {
-        'X-Forwarded-Proto': 'https',
-        'X-Forwarded-Host': 'exitsnapai.com'
-      }
+      changeOrigin: true
     }
   },
 
@@ -148,27 +137,15 @@ export default {
 
   // Build Configuration
   build: {
-    transpile: ['@stripe/stripe-js'],
-    extend(config, { isDev, isClient }) {
-      // Добавляем заголовки безопасности
-      config.headers = {
-        'X-Content-Type-Options': 'nosniff',
-        'X-Frame-Options': 'DENY',
-        'X-XSS-Protection': '1; mode=block',
-        'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
-      }
-    }
+    transpile: ['@stripe/stripe-js']
   },
 
   // Environment variables
   publicRuntimeConfig: {
-    apiUrl: process.env.API_URL || 'https://exitsnapai.com',
-    frontendUrl: process.env.FRONTEND_URL || 'https://exitsnapai.com',
-    stripePublicKey: process.env.STRIPE_PUBLIC_KEY
+    stripePublicKey: process.env.STRIPE_PUBLIC_KEY || 'pk_test_your_public_key',
   },
-
   privateRuntimeConfig: {
-    stripeSecretKey: process.env.STRIPE_SECRET_KEY,
+    stripeSecretKey: process.env.STRIPE_SECRET_KEY || 'sk_test_your_secret_key',
     openaiApiKey: process.env.OPENAI_API_KEY
   },
   

@@ -3,56 +3,48 @@
     "name": "privacy",
     "path": "/privacy",
     "component": "/Users/dimitro/Downloads/exit-report-generator/app/pages/privacy.vue",
-    "chunkName": "pages/privacy",
-    "_name": "_6f6f663e"
+    "chunkName": "pages/privacy"
   },
   {
     "name": "success",
     "path": "/success",
     "component": "/Users/dimitro/Downloads/exit-report-generator/app/pages/success.vue",
-    "chunkName": "pages/success",
-    "_name": "_6b8a658e"
+    "chunkName": "pages/success"
   },
   {
     "name": "terms",
     "path": "/terms",
     "component": "/Users/dimitro/Downloads/exit-report-generator/app/pages/terms.vue",
-    "chunkName": "pages/terms",
-    "_name": "_1961e43d"
+    "chunkName": "pages/terms"
   },
   {
     "name": "payment-cancel",
     "path": "/payment/cancel",
     "component": "/Users/dimitro/Downloads/exit-report-generator/app/pages/payment/cancel.vue",
-    "chunkName": "pages/payment/cancel",
-    "_name": "_2f6efc46"
+    "chunkName": "pages/payment/cancel"
   },
   {
     "name": "report-form",
     "path": "/report/form",
     "component": "/Users/dimitro/Downloads/exit-report-generator/app/pages/report/form.vue",
-    "chunkName": "pages/report/form",
-    "_name": "_62ea8e16"
+    "chunkName": "pages/report/form"
   },
   {
     "name": "index",
     "path": "/",
     "component": "/Users/dimitro/Downloads/exit-report-generator/app/pages/index.vue",
-    "chunkName": "pages/index",
-    "_name": "_6f642608"
+    "chunkName": "pages/index"
   },
   {
     "name": "report-id",
     "path": "/report/:id?",
     "component": "/Users/dimitro/Downloads/exit-report-generator/app/pages/report/_id.vue",
-    "chunkName": "pages/report/_id",
-    "_name": "_9aeb36ce"
+    "chunkName": "pages/report/_id"
   },
   {
     "name": "all",
     "path": "/*",
     "component": "/Users/dimitro/Downloads/exit-report-generator/app/pages/_.vue",
-    "chunkName": "pages/_",
-    "_name": "_36c6ee15"
+    "chunkName": "pages/_"
   }
 ]
