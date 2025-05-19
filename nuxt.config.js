@@ -1,5 +1,5 @@
 export default {
-  // Global page headers
+  // Global page headers 1
   head: {
     title: 'AI Exit Report & Snapshot Generator | ExitSnapAI',
     htmlAttrs: {
