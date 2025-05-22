@@ -15,12 +15,15 @@ node_modules/
 dist/
 build/
 
+# Nuxt
+.nuxt/
+
+# Data
+data/
+
 # IDE files
 .idea/
 .vscode/
-
-# Nuxt
-.nuxt/
 
 # Logs
 *.log
