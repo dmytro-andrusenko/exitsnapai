@@ -17,7 +17,7 @@
 				<h2 class="mt-8 text-4xl font-special-gothic font-bold">Error Loading Report...</h2>
 				<p class="mt-3 text-xl text-black">{{ error }}</p>
 				<div class="mt-8">
-					<nuxt-link to="/" class="button-link inline-flex items-center px-8 py-4 border border-2 border-black text-lg font-bold text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1">
+					<nuxt-link to="/" class="button-link inline-flex items-center px-8 py-4 border-2 border-black text-lg font-bold text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1">
 						Back to Home <span class="ml-2 text-2xl">👉</span>
 					</nuxt-link>
 				</div>
@@ -97,10 +97,28 @@
         <p class="text-xl mb-5 md:mb-8">Unlock the complete analysis and recommendations for your business.</p>
         <button 
           @click="goToPayment" 
-          class="inline-flex items-center px-2 py-4 md:px-8 md:py-4 border border-[2px] border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
+          class="inline-flex items-center px-2 py-4 md:px-8 md:py-4 border-2 border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
         >
 				<span class="mr-2 text-2xl hidden md:block">👉</span>Purchase Full Report - $5.00
         </button>
+        <div class="mt-6">
+          <button
+            @click="refreshPaymentStatus"
+            class="inline-flex items-center px-2 py-2 md:px-6 md:py-2 border-2 border-black text-base md:text-lg font-special-gothic text-black bg-primary transition-all duration-300"
+            :disabled="verifyingPayment"
+          >
+            <div v-if="verifyingPayment" class="mr-2">
+              <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </div>
+            <div v-else class="mr-2">
+              <span class="text-xl">🔄</span>
+            </div>
+            {{ verifyingPayment ? 'Checking Payment Status...' : 'Already Paid? Refresh Status' }}
+          </button>
+        </div>
       </div>
 
       <!-- Full Report Section -->
@@ -172,7 +190,8 @@ export default {
       linkCopied: false,
       sendingEmail: false,
       emailModal: false,
-      emailAddress: ''
+      emailAddress: '',
+      verifyingPayment: false
     }
   },
   computed: {
@@ -454,6 +473,33 @@ export default {
     // }
     handlePDFError(error) {
       this.$toast.error(error || 'Failed to generate PDF');
+    },
+    async refreshPaymentStatus() {
+      this.verifyingPayment = true;
+      try {
+        const response = await this.$axios.post('/api/payment/verify', {
+          reportId: this.report.id
+        });
+        
+        if (response.data.success) {
+          if (response.data.paid) {
+            // Update report data with new payment status
+            const updatedReportResponse = await this.$axios.get(`/api/report/${this.report.id}`);
+            if (updatedReportResponse.data.success) {
+              this.report = updatedReportResponse.data.report;
+            }
+          } else {
+            this.error = 'Payment verification failed. Please try refreshing the page or contact support if the issue persists.';
+          }
+        } else {
+          this.error = response.data.message || 'Payment verification failed. Please contact support if the issue persists.';
+        }
+      } catch (error) {
+        console.error('Error verifying payment:', error);
+        this.error = 'An error occurred while verifying your payment. Please try refreshing the page.';
+      } finally {
+        this.verifyingPayment = false;
+      }
     }
   }
 }

@@ -1,5 +1,5 @@
 <template>
-	<div class="fixed bottom-4 right-6 md:bottom-8 md:right-8 z-50">
+	<div class="fixed bottom-4 right-6 md:bottom-8 md:right-8">
 		<div
 			class="bg-white border-2 border-black border-shadow-primary w-200 absolute bottom-24 right-0 xs:bottom-24 ques-drop-up"
 			:class="{ 'invisible': !isOpen, 'visible': isOpen }"

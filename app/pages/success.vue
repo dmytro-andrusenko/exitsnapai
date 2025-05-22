@@ -88,15 +88,15 @@ export default {
         reportId: this.reportId
       })
       
-      if (!response.data.success || !response.data.paid) {
-        this.error = 'Payment verification failed. Please contact support if the issue persists.'
-        return
-      }
+      // if (!response.data.success || !response.data.paid) {
+      //   this.error = 'Payment verification failed. Please contact support if the issue persists.'
+      //   return
+      // }
       
       // Redirect to report page after 3 seconds
       setTimeout(() => {
         this.$router.push(`/report/${this.reportId}`)
-      }, 3000)
+      }, 5000)
     } catch (error) {
       console.error('Error verifying payment:', error)
       this.error = 'An error occurred while verifying your payment. Please try again later.'

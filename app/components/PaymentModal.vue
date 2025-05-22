@@ -73,7 +73,7 @@
             <div class="mt-6 sm:mt-8">
               <button 
                 type="button" 
-                class="w-full flex items-center justify-center px-2 py-4 md:px-8 md:py-4 border border-[2px] border-black text-lg md:text-xl font-special-gothic text-center text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
+                class="w-full flex items-center justify-center px-2 py-4 md:px-8 md:py-4 border-2 border-black text-lg md:text-xl font-special-gothic text-center text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
                 @click="unlock"
                 :disabled="loading"
               >

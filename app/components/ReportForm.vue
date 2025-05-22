@@ -213,7 +213,7 @@
       <div>
         <button 
           type="submit" 
-          class="w-full flex justify-center items-center px-4 py-4 md:px-8 md:py-4 border border-[2px] border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
+          class="w-full flex justify-center items-center px-4 py-4 md:px-8 md:py-4 border-2 border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
           :disabled="loading"
           @click="triggerValidation"
         >

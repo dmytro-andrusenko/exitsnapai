@@ -11,7 +11,7 @@
       <div>
         <router-link 
           to="/" 
-          class="link-btn inline-flex items-center px-4 py-4 md:px-8 md:py-4 border border-[2px] border-black font-special-gothic text-lg md:text-xl text-white bg-secondary border-shadow-primary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
+          class="link-btn inline-flex items-center px-4 py-4 md:px-8 md:py-4 border-2 border-black font-special-gothic text-lg md:text-xl text-white bg-secondary border-shadow-primary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
         >
           Back to Home <span class="ml-2 text-2xl">👉</span>
         </router-link>

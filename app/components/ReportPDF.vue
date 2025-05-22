@@ -2,7 +2,7 @@
   <div class="!mt-8 text-center report-pdf">
     <button 
       @click="generatePDF" 
-      class="inline-flex w-full md:w-auto justify-center items-center px-2 py-4 md:px-8	md:py-4 border border-[2px] border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
+      class="inline-flex w-full md:w-auto justify-center items-center px-2 py-4 md:px-8	md:py-4 border-2 border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
       :disabled="downloading"
     >
 			<div v-if="downloading" class="block">
@@ -164,7 +164,7 @@ export default {
 
         autoTable(doc, {
           startY: 65,
-          margin: { left: 20, right: 20 },
+          margin: { left: 10, right: 10 },
           head: [['Detail', 'Value']],
           body: tableData,
           theme: 'grid',
@@ -191,14 +191,14 @@ export default {
         doc.addPage();
         addBackground(doc);
         
-        // Add main content block
-        const contentMargin = addContentBlock(doc, 20, doc.internal.pageSize.getHeight() - 40);
+        // Set content margins
+        const contentMargin = 10;
 
         // Add report content
         const content = this.parseHTMLContent(this.formattedContent);
         let yPosition = contentMargin + 25;
-        const maxY = doc.internal.pageSize.getHeight() - 40;
-        const textWidth = doc.internal.pageSize.getWidth() - (contentMargin * 2) - 20;
+        const maxY = doc.internal.pageSize.getHeight() - 20;
+        const textWidth = doc.internal.pageSize.getWidth() - (contentMargin * 2) - 10;
 
         content.forEach(section => {
           // Check if we need a new page
@@ -206,13 +206,12 @@ export default {
             doc.addPage();
             addBackground(doc);
             yPosition = 20;
-            addContentBlock(doc, yPosition, doc.internal.pageSize.getHeight() - 40);
           }
 
           if (section.type === 'h2') {
             doc.setFont(this.styles.section.font);
             doc.setFontSize(24);
-            doc.text(section.content, contentMargin + 10, yPosition);
+            doc.text(section.content, contentMargin, yPosition);
             yPosition += 10;
           } else if (section.type === 'p') {
             doc.setFont(this.styles.text.font);
@@ -228,21 +227,19 @@ export default {
               const nextPageLines = lines.slice(linesThatFit);
               
               // Add lines that fit on current page
-              doc.text(currentPageLines, contentMargin + 10, yPosition);
+              doc.text(currentPageLines, contentMargin, yPosition);
               
               // Start new page for remaining lines
               doc.addPage();
               addBackground(doc);
               yPosition = 20;
-              addContentBlock(doc, yPosition, doc.internal.pageSize.getHeight() - 40);
-              yPosition += 20; // Changed from 25px to 50px for overflow text
               
               // Add remaining lines
-              doc.text(nextPageLines, contentMargin + 10, yPosition);
+              doc.text(nextPageLines, contentMargin, yPosition);
               yPosition += nextPageLines.length * 8;
             } else {
               // All lines fit on current page
-              doc.text(lines, contentMargin + 10, yPosition);
+              doc.text(lines, contentMargin, yPosition);
               yPosition += lines.length * 8;
             }
           } else if (section.type === 'ul') {
@@ -252,8 +249,6 @@ export default {
                 doc.addPage();
                 addBackground(doc);
                 yPosition = 20;
-                addContentBlock(doc, yPosition, doc.internal.pageSize.getHeight() - 40);
-                yPosition += 20; // Changed from 25px to 50px for overflow text
               }
 
               doc.setFont(this.styles.text.font);
@@ -269,32 +264,32 @@ export default {
                 const nextPageLines = lines.slice(linesThatFit);
                 
                 // Add lines that fit on current page
-                doc.text('• ' + currentPageLines[0], contentMargin + 10, yPosition);
+                doc.text('•', contentMargin, yPosition);
+                doc.text(currentPageLines[0], contentMargin + 5, yPosition);
                 for (let i = 1; i < currentPageLines.length; i++) {
                   yPosition += 8;
-                  doc.text(currentPageLines[i], contentMargin + 20, yPosition);
+                  doc.text(currentPageLines[i], contentMargin, yPosition);
                 }
                 
                 // Start new page for remaining lines
                 doc.addPage();
                 addBackground(doc);
                 yPosition = 20;
-                addContentBlock(doc, yPosition, doc.internal.pageSize.getHeight() - 40);
-                yPosition += 20; // Changed from 25px to 50px for overflow text
                 
                 // Add remaining lines
-                doc.text(nextPageLines[0], contentMargin + 20, yPosition);
+                doc.text(nextPageLines[0], contentMargin, yPosition);
                 for (let i = 1; i < nextPageLines.length; i++) {
                   yPosition += 8;
-                  doc.text(nextPageLines[i], contentMargin + 20, yPosition);
+                  doc.text(nextPageLines[i], contentMargin, yPosition);
                 }
                 yPosition += 8;
               } else {
                 // All lines fit on current page
-                doc.text('• ' + lines[0], contentMargin + 10, yPosition);
+                doc.text('•', contentMargin, yPosition);
+                doc.text(lines[0], contentMargin + 5, yPosition);
                 for (let i = 1; i < lines.length; i++) {
                   yPosition += 8;
-                  doc.text(lines[i], contentMargin + 20, yPosition);
+                  doc.text(lines[i], contentMargin, yPosition);
                 }
                 yPosition += 8;
               }

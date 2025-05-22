@@ -15,7 +15,7 @@
 					<div class="mt-12">
 						<button 
 							@click="scrollToElement('generate-report')"
-							class="inline-flex items-center px-4 py-4 md:px-8 md:py-4 border border-[2px] border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
+							class="inline-flex items-center px-4 py-4 md:px-8 md:py-4 border-2 border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
 						>
 							Generate Your Exit Report <span class="ml-2 text-2xl">👉</span>
 						</button>
@@ -57,7 +57,7 @@
             <div class="mt-8 md:mt-12 text-center md:text-left">
               <button 
                 @click="scrollToElement('generate-report')"
-                class="inline-flex items-center px-4 py-4 md:px-8 md:py-4 border border-[2px] border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
+                class="inline-flex items-center px-4 py-4 md:px-8 md:py-4 border-2 border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
               >
                 Generate Your Report <span class="ml-2 text-2xl">👇</span>
               </button>
@@ -147,7 +147,7 @@
               <div class="mt-8">
                 <button
                   @click="showPaymentModal = true"
-                  class="inline-flex items-center px-4 py-4 md:px-8 md:py-4 border border-[2px] border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
+                  class="inline-flex items-center px-4 py-4 md:px-8 md:py-4 border-2 border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
                 >
                   Continue to Payment <span class="ml-2 text-2xl">💳</span>
                 </button>
@@ -253,7 +253,7 @@
         <div class="mt-12 text-center">
           <button 
             @click="scrollToElement('generate-report')"
-            class="inline-flex items-center px-4 py-4 md:px-8 md:py-4 border border-[2px] border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
+            class="inline-flex items-center px-4 py-4 md:px-8 md:py-4 border-2 border-black text-lg md:text-xl font-special-gothic text-white bg-secondary transition-all duration-300 transform hover:-translate-x-1 hover:-translate-y-1"
           >
             Generate Your Exit Report <span class="ml-2 text-2xl">🚀</span>
           </button>
