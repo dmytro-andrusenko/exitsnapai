@@ -1,4 +1,4 @@
-# AWS credentials
+# AWS credentials + private keys
 *.pem
 
 *.zip
@@ -14,17 +14,20 @@ node_modules/
 # Build files
 dist/
 build/
-.nuxt/
 
 # IDE files
 .idea/
 .vscode/
+
+# Nuxt
+.nuxt/
 
 # Logs
 *.log
 npm-debug.log*
 
 # DS_Store
+*.DS_Store
 .DS_Store
 
 # Data
