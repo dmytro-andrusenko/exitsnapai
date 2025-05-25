@@ -326,11 +326,8 @@ exports.handleStripeWebhook = async (req, res) => {
 	
   let event;
   try {
-    // event = stripe.webhooks.constructEvent(req.body, sig, endpointSecret);
-		const payload = typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
-		event = stripe.webhooks.constructEvent(payload, sig, endpointSecret);
+    event = stripe.webhooks.constructEvent(req.body, sig, endpointSecret);
 		console.log('Вебхук успешно верифицирован, тип события:', event.type);
-		console.log('Webhook livemode:', event.livemode);
   } catch (err) {
     console.error('Webhook signature verification failed:', err.message);
     console.error('Ошибка верификации вебхука, детали:', err);
