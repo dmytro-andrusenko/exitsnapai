@@ -11,13 +11,15 @@ router.use((req, res, next) => {
   next();
 });
 
-// Создание сессии оплаты
+// Create payment session
 router.post('/create-session', createPaymentSession);
 
-// Проверка статуса оплаты
+// Verify payment status
 router.post('/verify', verifyPayment);
 
-// Обработка вебхуков от Stripe
-router.post('/webhook', handleStripeWebhook);
+// Stripe webhooks
+// router.post('/webhook', handleStripeWebhook);
+// Stripe webhooks - IMPORTANT: use express.raw() to preserve raw request body
+router.post('/webhook', express.raw({type: 'application/json'}), handleStripeWebhook);
 
 module.exports = router;

@@ -136,7 +136,7 @@ exports.createPaymentSession = async (req, res) => {
               name: `Exit Report for ${report.companyName}`,
               description: 'Comprehensive business exit strategy and valuation report',
             },
-            unit_amount: 100, // $5.00 в центах
+            unit_amount: 500, // $5.00 в центах
           },
           quantity: 1,
         },
@@ -146,6 +146,11 @@ exports.createPaymentSession = async (req, res) => {
       cancel_url: `${baseUrl}/payment/cancel`,
       metadata: {
         reportId: reportId,
+      },
+      payment_intent_data: {
+        metadata: {
+          reportId: reportId,
+        },
       },
       customer_email: report.email || undefined,
       allow_promotion_codes: true,
@@ -182,13 +187,78 @@ exports.createPaymentSession = async (req, res) => {
  */
 exports.verifyPayment = async (req, res) => {
   try {
-    const { reportId } = req.body;
+    const { reportId, sessionId } = req.body;
+
+		if (!reportId) {
+      return res.status(400).json({ success: false, error: 'Report ID is required' });
+    }
     
-    if (!reportId) {
-      return res.status(400).json({ 
-        success: false,
-        error: 'Report ID is required' 
-      });
+    // Если есть sessionId, проверяем статус напрямую в Stripe
+    if (sessionId) {
+      try {
+        console.log(`Проверка статуса оплаты в Stripe, sessionId: ${sessionId}`);
+        const session = await stripe.checkout.sessions.retrieve(sessionId);
+        
+        if (session && session.payment_status === 'paid' && session.metadata.reportId === reportId) {
+          console.log(`Оплата подтверждена Stripe для отчета: ${reportId}`);
+          
+          // Проверяем и обновляем статус в нашей БД
+          const report = getReport(reportId);
+          if (report && !report.paid) {
+            console.log(`Обновляем статус оплаты для отчета: ${reportId}`);
+            
+            // Сначала устанавливаем статус "generating" до начала генерации отчета
+            updateReport(reportId, {
+              paid: true,
+              paidAt: new Date().toISOString(),
+              paymentId: session.payment_intent,
+              status: 'generating'
+            });
+            
+            try {
+              // Генерируем отчет и обновляем статус
+              const fullContent = await generateReportContent({
+                companyName: report.companyName,
+                website: report.website,
+                monthlyRevenue: report.monthlyRevenue,
+                industry: report.industry,
+                additionalDetails: report.additionalDetails,
+                userCount: report.userCount,
+                growthRate: report.growthRate,
+                fundingStatus: report.fundingStatus,
+                customerType: report.customerType
+              });
+              
+              // После генерации устанавливаем статус "completed"
+              updateReport(reportId, {
+                fullContent: fullContent,
+                status: 'completed'
+              });
+              
+              console.log(`Отчет сгенерирован и сохранен: ${reportId}`);
+            } catch (error) {
+              console.error('Ошибка генерации отчета:', error);
+              // В случае ошибки, все равно отмечаем как "completed", но без контента
+              updateReport(reportId, {
+                status: 'completed'
+              });
+            }
+          } else if (report && report.paid) {
+            console.log(`Отчет уже оплачен, пропускаем обновление: ${reportId}`);
+          }
+          
+          return res.json({
+            success: true,
+            paid: true,
+            reportId: reportId,
+            message: 'Payment verified directly with Stripe'
+          });
+        } else {
+          console.log(`Статус оплаты в Stripe: ${session?.payment_status || 'неизвестен'}`);
+        }
+      } catch (stripeError) {
+        console.error('Ошибка проверки через Stripe API:', stripeError);
+      }
     }
     
     // Проверяем кэш
@@ -234,11 +304,7 @@ exports.verifyPayment = async (req, res) => {
     }
   } catch (error) {
     console.error('Error verifying payment:', error);
-    res.status(500).json({ 
-      success: false,
-      error: 'Failed to verify payment',
-      details: process.env.NODE_ENV === 'development' ? error.message : undefined
-    });
+    res.status(500).json({ success: false, error: 'Failed to verify payment' });
   }
 };
 
@@ -246,19 +312,29 @@ exports.verifyPayment = async (req, res) => {
  * Обработчик вебхуков от Stripe
  */
 exports.handleStripeWebhook = async (req, res) => {
+	console.log('Получен вебхук от Stripe');
+  console.log('Headers:', JSON.stringify(req.headers));
+  console.log('Метод запроса:', req.method);
+  console.log('Путь запроса:', req.originalUrl);
+  console.log('Тип тела запроса:', typeof req.body);
+  
   const sig = req.headers['stripe-signature'];
   const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
+	console.log('Подпись:', sig ? 'Получена' : 'Отсутствует');
+  console.log('Секрет вебхука:', endpointSecret ? 'Настроен' : 'Отсутствует');
+	
   let event;
-
   try {
     event = stripe.webhooks.constructEvent(req.body, sig, endpointSecret);
+		console.log('Вебхук успешно верифицирован, тип события:', event.type);
   } catch (err) {
     console.error('Webhook signature verification failed:', err.message);
+    console.error('Ошибка верификации вебхука, детали:', err);
     return res.status(400).send(`Webhook Error: ${err.message}`);
   }
 
-  // Обрабатываем событие
+  // process event
   switch (event.type) {
     case 'checkout.session.completed':
       const session = event.data.object;
@@ -268,7 +344,7 @@ exports.handleStripeWebhook = async (req, res) => {
         const reportId = session.metadata.reportId;
         console.log('Updating report payment status:', reportId);
         
-        // Обновляем кэш
+        // update cache
         // paymentStatusCache[reportId] = {
         //   status: true,
         //   timestamp: Date.now()
@@ -277,37 +353,49 @@ exports.handleStripeWebhook = async (req, res) => {
         // Получаем отчет для генерации fullContent
         const report = getReport(reportId);
         if (report) {
-          try {
-            // Генерируем полный отчет через OpenAI
-            const fullContent = await generateReportContent({
-              companyName: report.companyName,
-              website: report.website,
-              monthlyRevenue: report.monthlyRevenue,
-              industry: report.industry,
-              additionalDetails: report.additionalDetails,
-              userCount: report.userCount,
-              growthRate: report.growthRate,
-              fundingStatus: report.fundingStatus,
-              customerType: report.customerType
-            });
-            
-            // Обновляем отчет с fullContent и статусом оплаты
+          // Проверяем, был ли отчет уже оплачен и сгенерирован,
+          // чтобы предотвратить повторную обработку дублирующихся вебхуков
+          if (report.paid && report.fullContent) {
+            console.log('Отчет уже оплачен и сгенерирован, пропускаем повторную обработку:', reportId);
+          } else if (report.paid && report.status === 'generating') {
+            console.log('Отчет уже в процессе генерации, пропускаем повторную обработку:', reportId);
+          } else {
+            // set status "generating" before generating
             updateReport(reportId, {
               paid: true,
               paidAt: new Date().toISOString(),
               paymentId: session.payment_intent,
-              fullContent: fullContent
+              status: 'generating'
             });
             
-            console.log('Full report generated and saved for report:', reportId);
-          } catch (error) {
-            console.error('Error generating full report:', error);
-            // В случае ошибки генерации, все равно обновляем статус оплаты
-            updateReport(reportId, {
-              paid: true,
-              paidAt: new Date().toISOString(),
-              paymentId: session.payment_intent
-            });
+            try {
+              // generate full report through OpenAI
+              const fullContent = await generateReportContent({
+                companyName: report.companyName,
+                website: report.website,
+                monthlyRevenue: report.monthlyRevenue,
+                industry: report.industry,
+                additionalDetails: report.additionalDetails,
+                userCount: report.userCount,
+                growthRate: report.growthRate,
+                fundingStatus: report.fundingStatus,
+                customerType: report.customerType
+              });
+              
+              // Обновляем отчет с fullContent и статусом "completed"
+              updateReport(reportId, {
+                fullContent: fullContent,
+                status: 'completed'
+              });
+              
+              console.log('Full report generated and saved for report:', reportId);
+            } catch (error) {
+              console.error('Error generating full report:', error);
+              // В случае ошибки генерации, все равно обновляем статус на "completed"
+              updateReport(reportId, {
+                status: 'completed'
+              });
+            }
           }
         }
       }
@@ -316,6 +404,27 @@ exports.handleStripeWebhook = async (req, res) => {
     case 'payment_intent.succeeded':
       const paymentIntent = event.data.object;
       console.log('PaymentIntent was successful:', paymentIntent.id);
+      
+      // Проверяем, если у нас есть metadata с reportId
+      if (paymentIntent.metadata && paymentIntent.metadata.reportId) {
+        const reportId = paymentIntent.metadata.reportId;
+        console.log('PaymentIntent содержит reportId:', reportId);
+        
+        // Проверяем, был ли отчет уже обработан
+        const report = getReport(reportId);
+        if (report && !report.paid) {
+          console.log('Обновляем статус отчета по payment_intent.succeeded:', reportId);
+          // Обновляем статус оплаты и устанавливаем промежуточный статус "generating"
+          updateReport(reportId, {
+            paid: true,
+            paidAt: new Date().toISOString(),
+            paymentId: paymentIntent.id,
+            status: 'generating'
+          });
+        } else if (report && report.paid) {
+          console.log('Отчет уже оплачен, пропускаем обновление по payment_intent:', reportId);
+        }
+      }
       break;
       
     case 'payment_intent.payment_failed':

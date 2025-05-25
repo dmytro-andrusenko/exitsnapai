@@ -1,4 +1,4 @@
-// Загрузка переменных окружения
+// load environment variables
 require('dotenv').config()
 
 const express = require('express')
@@ -13,7 +13,15 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }))
-app.use(bodyParser.json())
+
+// JSON Body parser middleware - исключаем путь /payment/webhook, чтобы он обрабатывался отдельно
+app.use((req, res, next) => {
+  if (req.originalUrl === '/payment/webhook') {
+    next();
+  } else {
+    bodyParser.json()(req, res, next);
+  }
+});
 
 // Logging middleware
 app.use((req, res, next) => {

@@ -7,8 +7,13 @@
 				</div>
 				<h1 class="text-3xl text-black font-special-gothic font-extrabold md:text-5xl pb-8">Payment Successful!</h1>
 				<p class="text-xl md:text-2xl">
-					Your payment has been processed successfully.<br>You will be redirected to your report shortly.
+					Your full report is now being generated and will be redirected to your report page in a moment...
 				</p>
+        <div class="mt-8 flex items-center justify-center">
+          <div class="w-3 h-3 bg-secondary rounded-full mr-1 animate-bounce" style="animation-delay: 0ms;"></div>
+          <div class="w-3 h-3 bg-secondary rounded-full mr-1 animate-bounce" style="animation-delay: 200ms;"></div>
+          <div class="w-3 h-3 bg-secondary rounded-full animate-bounce" style="animation-delay: 400ms;"></div>
+        </div>
       </div>
       <div v-if="error" class="text-xl text-red-500 mb-4">
         {{ error }}
@@ -76,31 +81,35 @@ export default {
 
     // Get report ID from URL
     this.reportId = this.$route.query.report_id
+    const sessionId = this.$route.query.session_id
     
     if (!this.reportId) {
       this.error = 'Report ID not found. Please try accessing your report directly.'
       return
     }
-    
-    try {
-      // Verify payment status
-      const response = await this.$axios.post('/api/payment/verify', {
-        reportId: this.reportId
-      })
-      
-      // if (!response.data.success || !response.data.paid) {
-      //   this.error = 'Payment verification failed. Please contact support if the issue persists.'
-      //   return
-      // }
-      
-      // Redirect to report page after 3 seconds
-      setTimeout(() => {
-        this.$router.push(`/report/${this.reportId}`)
-      }, 5000)
-    } catch (error) {
-      console.error('Error verifying payment:', error)
-      this.error = 'An error occurred while verifying your payment. Please try again later.'
+
+    // Send request to verify payment
+    if (sessionId) {
+      try {
+        await fetch('/api/payment/verify', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            reportId: this.reportId,
+            sessionId: sessionId
+          })
+        });
+      } catch (error) {
+        console.error('Error verifying payment:', error);
+      }
     }
+
+		// Redirect to report page after 5 seconds
+    setTimeout(() => {
+      this.$router.push(`/report/${this.reportId}`)
+    }, 5000)
   },
   beforeDestroy() {
     // Clean up script when component is destroyed

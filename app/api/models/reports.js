@@ -48,7 +48,8 @@ const createReport = (companyData) => {
       createdAt: new Date().toISOString(),
       paid: false,
       paidAt: null,
-      paymentId: null
+      paymentId: null,
+      status: 'unpaid'
     };
     
     console.log('Report object created:', JSON.stringify(report, null, 2));
