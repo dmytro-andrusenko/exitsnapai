@@ -136,7 +136,7 @@ exports.createPaymentSession = async (req, res) => {
               name: `Exit Report for ${report.companyName}`,
               description: 'Comprehensive business exit strategy and valuation report',
             },
-            unit_amount: 100, // $5.00 в центах
+            unit_amount: 500, // $5.00 в центах
           },
           quantity: 1,
         },
