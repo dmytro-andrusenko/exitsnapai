@@ -123,7 +123,7 @@ exports.createPaymentSession = async (req, res) => {
     }
 
     // Базовый URL без trailing slash
-    const baseUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const baseUrl = process.env.FRONTEND_URL;
     
     // Создаем сессию оплаты
     const session = await stripe.checkout.sessions.create({
@@ -317,12 +317,15 @@ exports.handleStripeWebhook = async (req, res) => {
   console.log('Метод запроса:', req.method);
   console.log('Путь запроса:', req.originalUrl);
   console.log('Тип тела запроса:', typeof req.body);
+  console.log('Размер тела запроса:', req.body ? req.body.length : 'undefined');
   
   const sig = req.headers['stripe-signature'];
   const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
 	console.log('Подпись:', sig ? 'Получена' : 'Отсутствует');
   console.log('Секрет вебхука:', endpointSecret ? 'Настроен' : 'Отсутствует');
+  console.log('NODE_ENV:', process.env.NODE_ENV);
+  console.log('STRIPE_SECRET_KEY настроен:', process.env.STRIPE_SECRET_KEY ? 'Да' : 'Нет');
 	
   let event;
   try {
@@ -438,4 +441,7 @@ exports.handleStripeWebhook = async (req, res) => {
 
   // Возвращаем ответ 200 для подтверждения получения вебхука
   res.json({ received: true });
-}; 
+};
+
+// Export the generateReportContent function for use in other modules
+module.exports.generateReportContent = generateReportContent; 

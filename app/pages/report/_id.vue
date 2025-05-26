@@ -94,7 +94,7 @@
       </div>
       <ReportStatusIndicator 
         v-if="!report.fullContent" 
-        :status="report.status || 'unpaid'" 
+        :status="getReportStatus()" 
         :reportId="report.id"
       >
         <template v-slot:payment-button>
@@ -458,6 +458,17 @@ export default {
     // }
     handlePDFError(error) {
       this.$toast.error(error || 'Failed to generate PDF');
+    },
+    getReportStatus() {
+      if (!this.report) return 'unpaid';
+			
+      // If report is paid but has no content and no status, it's likely stuck
+      if (this.report.paid && !this.report.fullContent && !this.report.status) {
+        console.log('Detected potentially stuck report, setting status to generating');
+        return 'generating';
+      }
+      
+      return this.report.status || 'unpaid';
     }
   }
 }

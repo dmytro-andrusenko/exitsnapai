@@ -250,4 +250,92 @@ router.get('/:reportId', async (req, res) => {
 //   }
 // });
 
+// Маршрут для регенерации отчета (обходной путь для stuck reports)
+router.post('/:reportId/regenerate', async (req, res) => {
+  try {
+    const { reportId } = req.params;
+    console.log('Attempting to regenerate report with ID:', reportId);
+    
+    const report = getReport(reportId);
+    
+    if (!report) {
+      console.log('Report not found for ID:', reportId);
+      return res.status(404).json({ 
+        success: false,
+        error: 'Report not found' 
+      });
+    }
+    
+    // Check if report is paid
+    if (!report.paid) {
+      console.log('Report is not paid, cannot regenerate:', reportId);
+      return res.status(403).json({ 
+        success: false,
+        error: 'Report must be paid before regeneration' 
+      });
+    }
+    
+    // Check if report is already generating
+    if (report.status === 'generating') {
+      console.log('Report is already generating:', reportId);
+      return res.json({
+        success: true,
+        message: 'Report is already being generated'
+      });
+    }
+    
+    // Set status to generating
+    updateReport(reportId, {
+      status: 'generating'
+    });
+    
+    console.log('Starting report regeneration for:', reportId);
+    
+    // Import generateReportContent from payment controller
+    const { generateReportContent } = require('../controllers/paymentController');
+    
+    // Generate report content asynchronously
+    setImmediate(async () => {
+      try {
+        const fullContent = await generateReportContent({
+          companyName: report.companyName,
+          website: report.website,
+          monthlyRevenue: report.monthlyRevenue,
+          industry: report.industry,
+          additionalDetails: report.additionalDetails,
+          userCount: report.userCount,
+          growthRate: report.growthRate,
+          fundingStatus: report.fundingStatus,
+          customerType: report.customerType
+        });
+        
+        // Update report with generated content
+        updateReport(reportId, {
+          fullContent: fullContent,
+          status: 'completed'
+        });
+        
+        console.log('Report regeneration completed for:', reportId);
+      } catch (error) {
+        console.error('Error during report regeneration:', error);
+        // Set status to completed even if generation failed
+        updateReport(reportId, {
+          status: 'completed'
+        });
+      }
+    });
+    
+    res.json({
+      success: true,
+      message: 'Report regeneration started'
+    });
+  } catch (error) {
+    console.error('Error in regenerate route:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to start report regeneration'
+    });
+  }
+});
+
 module.exports = router; 

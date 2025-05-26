@@ -16,7 +16,7 @@ app.use(cors({
 
 // JSON Body parser middleware - исключаем путь /payment/webhook, чтобы он обрабатывался отдельно
 app.use((req, res, next) => {
-  if (req.originalUrl === '/payment/webhook') {
+  if (req.originalUrl === '/payment/webhook' || req.originalUrl === '/api/payment/webhook') {
     next();
   } else {
     bodyParser.json()(req, res, next);

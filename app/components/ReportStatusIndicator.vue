@@ -50,6 +50,9 @@ export default {
     if (this.status === 'generating') {
       this.startStatusCheck();
     }
+    
+    // Check for stuck paid reports without content (fallback mechanism)
+    this.checkForStuckReport();
   },
   beforeUnmount() {
     this.stopStatusCheck();
@@ -78,6 +81,48 @@ export default {
         }
       } catch (error) {
         console.error('Error checking report status:', error);
+      }
+    },
+    async checkForStuckReport() {
+      try {
+        const response = await fetch(`/api/report/${this.reportId}`);
+        const data = await response.json();
+        
+        if (data.success && data.report) {
+          // If report is paid but has no content and is not currently generating, trigger regeneration
+          if (data.report.paid && !data.report.fullContent && data.report.status !== 'generating') {
+            console.log('Detected stuck paid report, triggering regeneration:', this.reportId);
+            await this.triggerReportRegeneration();
+          }
+        }
+      } catch (error) {
+        console.error('Error checking for stuck report:', error);
+      }
+    },
+    async triggerReportRegeneration() {
+      try {
+        const response = await fetch(`/api/report/${this.reportId}/regenerate`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          console.log('Report regeneration triggered successfully');
+          // Start checking status if not already checking
+          if (!this.checkInterval) {
+            this.startStatusCheck();
+          }
+          // Reload page to show generating status
+          window.location.reload();
+        } else {
+          console.error('Failed to trigger report regeneration:', data.message);
+        }
+      } catch (error) {
+        console.error('Error triggering report regeneration:', error);
       }
     }
   }
