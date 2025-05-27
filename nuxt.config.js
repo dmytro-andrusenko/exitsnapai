@@ -20,7 +20,7 @@ export default {
 			{ property: 'og:image', content: 'https://exitsnapai.com/social-image.jpg' },
 			{ property: 'og:image:alt', content: 'ExitSnapAI Report Preview' },
 			{ property: 'og:type', content: 'website' },
-      { name: '_foundr', content: 'bc14bac8d8c8501eb1e78fd4ad58611d' },
+      
       // Twitter
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: 'AI Exit Report & Snapshot Generator | ExitSnapAI' },
