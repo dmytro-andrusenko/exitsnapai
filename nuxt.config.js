@@ -17,7 +17,7 @@ export default {
       { property: 'og:url', content: 'https://exitsnapai.com' },
       { property: 'og:site_name', content: 'ExitSnapAI' },
 			{ property: 'og:locale', content: 'en_US' },
-			{ property: 'og:image', content: 'https://exitsnapai.com/social-image.jpg' },
+			{ property: 'og:image', content: 'https://exitsnapai.com/og-image.jpg' },
 			{ property: 'og:image:alt', content: 'ExitSnapAI Report Preview' },
 			{ property: 'og:image:width', content: '1200' },
 			{ property: 'og:image:height', content: '630' },
@@ -29,7 +29,7 @@ export default {
 			{ name: 'twitter:creator', content: '@exitsnap' },
       { name: 'twitter:title', content: 'AI Exit Report & Snapshot Generator | ExitSnapAI' },
       { name: 'twitter:description', content: 'Generate your acquisition snapshot with AI — instantly see your valuation, exit pitch, and potential acquirers. Get your exit report now.' },
-			{ property: 'twitter:image', content: 'https://exitsnapai.com/social-image.jpg' },
+			{ property: 'twitter:image', content: 'https://exitsnapai.com/og-image.jpg' },
     ],
     link: [
       { rel: 'icon', type: 'image/png', href: '/favicon-exitsnapai.png' },
